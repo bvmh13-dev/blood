@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الدم - العلم الشامل لفصائل الدم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --medical-blue: #1e40af;
+            --medical-light: #dbeafe;
+            --medical-dark: #1e3a8a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+            --purple: #7c3aed;
+            --pink: #ec4899;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        body[dir="ltr"] {
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--medical-blue), var(--purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .logo:hover .logo-icon {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+        }
+
+        .logo-text h1 {
+            color: var(--medical-dark);
+            margin-bottom: 0.2rem;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--medical-dark), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            color: #666;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--medical-blue), var(--purple));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--medical-blue);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .language-btn {
+            background: linear-gradient(135deg, var(--medical-light), #e0f2fe);
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .language-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--medical-blue) 0%, var(--purple) 100%);
+            color: white;
+            padding: 10rem 0 6rem;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path fill="rgba(255,255,255,0.1)" d="M0,1000 Q500,800 1000,1000 L1000,0 Q500,200 0,0 Z"/></svg>');
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            animation: slideInUp 1s ease-out 0.3s both;
+            line-height: 1.6;
+        }
+
+        /* Scientific Sections */
+        .science-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            color: var(--medical-dark);
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--medical-blue), var(--purple));
+            border-radius: 2px;
+        }
+
+        .science-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .science-card {
+            background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .science-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--medical-blue), var(--purple));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .science-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .science-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .science-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--medical-blue), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .science-card:hover .science-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .science-card h3 {
+            color: var(--medical-dark);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .science-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .problem-solution {
+            background: var(--medical-light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border-right: 4px solid var(--medical-blue);
+        }
+
+        .problem {
+            color: var(--danger);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .solution {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Enhanced Blood Types Visualization */
+        .blood-types {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .type-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .type-card:hover::before {
+            left: 100%;
+        }
+
+        .type-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .type-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Advanced Interactive Lab */
+        .interactive-lab {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .lab-container {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .microscope {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            background: conic-gradient(from 0deg, #1e40af, #7c3aed, #1e40af);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            animation: rotate 10s linear infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .microscope:hover {
+            animation: rotate 2s linear infinite;
+            transform: scale(1.1);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Enhanced Statistics */
+        .statistics {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--medical-dark), var(--purple));
+            color: white;
+            position: relative;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Enhanced FAQ Section */
+        .faq-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--medical-light);
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--medical-blue);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--medical-dark);
+        }
+
+        .faq-answer {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* New Patient Stories Section */
+        .patient-stories {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--medical-blue), var(--purple));
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .story-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--medical-blue), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Enhanced Image Placeholders with Animations */
+        .blood-cell {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #dc2626, #b91c1c);
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto 2rem;
+            animation: pulse 3s infinite;
+            cursor: pointer;
+        }
+
+        .blood-cell::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 60%;
+            height: 60%;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        .blood-cell:hover {
+            animation: pulse 1s infinite;
+        }
+
+        .test-tube {
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            border-radius: 10px 10px 40px 40px;
+            position: relative;
+            margin: 0 auto 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .test-tube::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px 5px 30px 30px;
+        }
+
+        .test-tube:hover {
+            transform: scale(1.1);
+        }
+
+        /* New Animation: Blood Flow */
+        .blood-flow {
+            width: 200px;
+            height: 100px;
+            position: relative;
+            margin: 2rem auto;
+        }
+
+        .blood-flow::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(90deg, transparent, #dc2626, transparent);
+            border-radius: 10px;
+            animation: flow 3s linear infinite;
+        }
+
+        @keyframes flow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Enhanced Footer */
+        footer {
+            background: var(--medical-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            font-size: 1.4rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--medical-light);
+            border-radius: 2px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-section ul li:hover {
+            transform: translateX(10px);
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid #374151;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Enhanced Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(30, 64, 175, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        .floating-element:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+            background: rgba(30, 64, 175, 0.1);
+        }
+
+        .floating-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        /* New 3D Blood Cell */
+        .blood-cell-3d {
+            width: 120px;
+            height: 120px;
+            margin: 2rem auto;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 8s linear infinite;
+        }
+
+        .blood-cell-3d::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #dc2626, #b91c1c);
+            border-radius: 50%;
+            transform: translateZ(20px);
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(0deg); }
+            100% { transform: rotateY(360deg) rotateX(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .science-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* New Timeline for Medical Procedures */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--medical-blue);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: 55%;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-right: 55%;
+        }
+    </style>
+</head>
+<body dir="rtl">
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="scrollToTop()">
+                    <div class="logo-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 data-translate="site_name">مركز الدم</h1>
+                        <p data-translate="site_slogan">العلم الشامل لفصائل الدم وتحليلها</p>
+                    </div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home" data-translate="nav_home">الرئيسية</a></li>
+                        <li><a href="#science" data-translate="nav_science">العلم وراء التحليل</a></li>
+                        <li><a href="#types" data-translate="nav_types">فصائل الدم</a></li>
+                        <li><a href="#stories" data-translate="nav_stories">قصص المرضى</a></li>
+                        <li><a href="#problems" data-translate="nav_problems">المشاكل والحلول</a></li>
+                        <li><a href="#faq" data-translate="nav_faq">الأسئلة الشائعة</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="language-btn" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">العربية</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home" data-aos="fade-in">
+        <div class="container">
+            <div class="hero-content">
+                <h2 data-translate="hero_title">اكتشف عالم فصائل الدم</h2>
+                <p data-translate="hero_subtitle">مركز متخصص لفهم تحاليل فصائل الدم، مشاكلها، وحلولها العلمية. تعمق في عالم الوراثة والطب الدقيق</p>
+                <div class="blood-cell-3d"></div>
+                <div class="blood-flow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Science Behind Section -->
+    <section class="science-section" id="science">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 data-translate="science_title">العلم وراء تحليل فصائل الدم</h2>
+            </div>
+            <div class="science-grid">
+                <div class="science-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="science-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3 data-translate="science1_title">الأساس الوراثي المتقدم</h3>
+                    <p data-translate="science1_desc">فصائل الدم تورث عبر أنظمة متعددة: ABO، Rh، Kell، Duffy. كل نظام يحدد مستضدات فريدة على سطح خلايا الدم الحمراء.</p>
+                    <div class="test-tube" onclick="showGeneticInfo()"></div>
+                    <div class="problem-solution">
+                        <div class="problem" data-translate="science1_problem">المشكلة: طفرات جينية نادرة قد تسبب نتائج غير متوقعة</div>
+                        <div class="solution" data-translate="science1_solution">الحل: استخدام تحاليل جينية متقدمة للكشف عن الطفرات</div>
+                    </div>
+                </div>
+
+                <div class="science-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="science-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3 data-translate="science2_title">التقنيات المخبرية المتطورة</h3>
+                    <p data-translate="science2_desc">من التقنيات التقليدية إلى الأتمتة الكاملة، تشمل الطرق: الهلام، الأجسام المضادة الأحادية، والتحاليل الجزيئية.</p>
+                    <div class="blood-cell" onclick="showLabTechniques()"></div>
+                    <div class="problem-solution">
+                        <div class="problem" data-translate="science2_problem">المشكلة: تداخل العينات في المختبرات المزدحمة</div>
+                        <div class="solution" data-translate="science2_solution">الحل: أنظمة تتبع بالباركود ومراقبة الجودة الدورية</div>
+                    </div>
+                </div>
+
+                <div class="science-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="science-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3 data-translate="science3_title">التطبيقات الطبية الشاملة</h3>
+                    <p data-translate="science3_desc">تشمل: جراحات القلب المفتوح، زراعة الأعضاء، علاج السرطان، ورعاية الحوامل عالية الخطورة.</p>
+                    <div class="problem-solution">
+                        <div class="problem" data-translate="science3_problem">المشكلة: نقص الدم النادر في حالات الطوارئ</div>
+                        <div class="solution" data-translate="science3_solution">الحل: بنوك الدم الإقليمية وشبكات التبرع السريع</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blood Types Section -->
+    <section class="blood-types" id="types">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>فصائل الدم الرئيسية والندرة</h2>
+            </div>
+            <div class="types-grid">
+                <div class="type-card" data-aos="zoom-in" data-aos-delay="100" onclick="showTypeDetails('A+')">
+                    <div class="type-icon">A+</div>
+                    <h3>فصيلة A+</h3>
+                    <p>المستضد A + عامل Rh</p>
+                    <small>~34% من السكان</small>
+                    <div class="type-features">
+                        <span>يمكن التبرع لـ: A+, AB+</span>
+                        <span>يمكن الاستلام من: A+, A-, O+, O-</span>
+                    </div>
+                </div>
+                <div class="type-card" data-aos="zoom-in" data-aos-delay="200" onclick="showTypeDetails('O-')">
+                    <div class="type-icon">O-</div>
+                    <h3>فصيلة O-</h3>
+                    <p>المانح العام</p>
+                    <small>~7% من السكان</small>
+                    <div class="type-features">
+                        <span>يمكن التبرع لـ: جميع الفصائل</span>
+                        <span>يمكن الاستلام من: O- فقط</span>
+                    </div>
+                </div>
+                <div class="type-card" data-aos="zoom-in" data-aos-delay="300" onclick="showTypeDetails('AB+')">
+                    <div class="type-icon">AB+</div>
+                    <h3>فصيلة AB+</h3>
+                    <p>المستلم العام</p>
+                    <small>~3% من السكان</small>
+                    <div class="type-features">
+                        <span>يمكن التبرع لـ: AB+ فقط</span>
+                        <span>يمكن الاستلام من: جميع الفصائل</span>
+                    </div>
+                </div>
+                <div class="type-card" data-aos="zoom-in" data-aos-delay="400" onclick="showTypeDetails('B-')">
+                    <div class="type-icon">B-</div>
+                    <h3>فصيلة B-</h3>
+                    <p>نادرة ومهمة</p>
+                    <small>~2% من السكان</small>
+                    <div class="type-features">
+                        <span>يمكن التبرع لـ: B+, B-, AB+, AB-</span>
+                        <span>يمكن الاستلام من: B-, O-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Stories Section -->
+    <section class="patient-stories" id="stories">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 data-translate="stories_title">قصص واقعية من المرضى</h2>
+            </div>
+            <div class="stories-grid">
+                <div class="story-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="story-avatar">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h4>سارة - أم لثلاثة أطفال</h4>
+                    <p>"اكتشفت أنني سالبة Rh بعد ولادة طفلي الأول. بفضل المتابعة الدقيقة وحقن RhoGAM، أنجبت طفلين أصحاء بدون مشاكل"</p>
+                    <div class="story-details">
+                        <span>العمر: 32 سنة</span>
+                        <span>فصيلة الدم: O-</span>
+                    </div>
+                </div>
+                <div class="story-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="story-avatar">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <h4>محمد - متبرع دم منتظم</h4>
+                    <p>"كوني حاملًا للفصيلة O-، أشعر بمسؤولية كبيرة تجاه التبرع بالدم. ساعدت في إنقاذ 12 شخصًا حتى الآن من خلال التبرع المنتظم"</p>
+                    <div class="story-details">
+                        <span>العمر: 28 سنة</span>
+                        <span>عدد التبرعات: 24</span>
+                    </div>
+                </div>
+                <div class="story-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="story-avatar">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h4>ياسمين - طفلة أنقذت بشبكة التبرع</h4>
+                    <p>"ابنتي ولدت بمرض انحلال الدم وبحاجة لنقل دم مستمر. شبكة المتبرعين ساعدت في تأمين الدم النادر الذي تحتاجه"</p>
+                    <div class="story-details">
+                        <span>العمر: 3 سنوات</span>
+                        <span>فصيلة نادرة: AB-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Problems & Solutions Section -->
+    <section class="science-section" id="problems">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 data-translate="problems_title">المشاكل المتقدمة والحلول المبتكرة</h2>
+            </div>
+            
+            <!-- Medical Procedures Timeline -->
+            <div class="timeline" data-aos="fade-up">
+                <div class="timeline-item">
+                    <h4>تشخيص عدم التوافق</h4>
+                    <p>فحص الدم الروتيني قبل الزواج والحمل</p>
+                    <span>الوقت: 24 ساعة</span>
+                </div>
+                <div class="timeline-item">
+                    <h4>العلاج الوقائي</h4>
+                    <p>حقن RhoGAM للأم خلال الأسبوع 28 من الحمل</p>
+                    <span>الوقت: 30 دقيقة</span>
+                </div>
+                <div class="timeline-item">
+                    <h4>المتابعة المستمرة</h4>
+                    <p>فحوصات دم شهرية ورصد الأجسام المضادة</p>
+                    <span>المدة: طوال الحمل</span>
+                </div>
+                <div class="timeline-item">
+                    <h4>التدخل عند الولادة</h4>
+                    <p>استعداد لفريق طبي متكامل لنقل الدم إذا لزم الأمر</p>
+                    <span>مستوى: عالي الخطورة</span>
+                </div>
+            </div>
+
+            <div class="science-grid">
+                <div class="science-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="science-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3 data-translate="problem1_title">عدم توافق الحمل المتقدم</h3>
+                    <p data-translate="problem1_desc">يشمل عدم التوافق في أنظمة Kell، Duffy، Kidd بالإضافة إلى Rh. قد يحتاج لعلاج داخل الرحم.</p>
+                    <div class="problem-solution">
+                        <div class="problem" data-translate="problem1_problem">المشكلة: فشل علاج RhoGAM في الحالات المعقدة</div>
+                        <div class="solution" data-translate="problem1_solution">الحل: نقل الدم داخل الرحم والعلاج المناعي المتخصص</div>
+                    </div>
+                </div>
+
+                <div class="science-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="science-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 data-translate="problem2_title">تفاعلات نقل الدم الحادة</h3>
+                    <p data-translate="problem2_desc">تشمل التفاعلات الانحلالية، الحموية، التحسسية، والإنتان الجرثومي. تتطلب تدخلاً عاجلاً.</p>
+                    <div class="problem-solution">
+                        <div class="problem" data-translate="problem2_problem">المشكلة: صعوبة تشخيص التفاعلات غير الانحلالية</div>
+                        <div class="solution" data-translate="problem2_solution">الحل: أنظمة مراقبة متقدمة وبروتوكولات طوارئ مفصلة</div>
+                    </div>
+                </div>
+
+                <div class="science-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="science-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 data-translate="problem3_title">التحديات في بنوك الدم</h3>
+                    <p data-translate="problem3_desc">تخزين الدم النادر، ضمان الجودة، منع التلوث، وإدارة تاريخ الصلاحية تمثل تحديات مستمرة.</p>
+                    <div class="problem-solution">
+                        <div class="problem" data-translate="problem3_problem">المشكلة: نقص المتبرعين بالفصائل النادرة</div>
+                        <div class="solution" data-translate="problem3_solution">الحل: برامج توعية متخصصة وشبكات تبرع عالمية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Interactive Lab -->
+    <section class="interactive-lab">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 data-translate="lab_title">المعمل التفاعلي المتقدم</h2>
+            </div>
+            <div class="lab-container" data-aos="zoom-in">
+                <div class="microscope" onclick="startAdvancedLabExperiment()">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3 style="text-align: center; margin-bottom: 2rem;" data-translate="lab_desc">انقر على المجهر لبدء محاكاة تحليل الدم المتقدم</h3>
+                
+                <div class="lab-controls">
+                    <button class="cta-button" onclick="addAntibody('Anti-A')">إضافة Anti-A</button>
+                    <button class="cta-button" onclick="addAntibody('Anti-B')">إضافة Anti-B</button>
+                    <button class="cta-button" onclick="addAntibody('Anti-D')">إضافة Anti-D</button>
+                </div>
+                
+                <div id="labResults" style="text-align: center; margin-top: 2rem;">
+                    <div id="reactionResults"></div>
+                    <div id="bloodTypeConclusion" style="display: none; margin-top: 1rem;">
+                        <h4 data-translate="lab_result">نتيجة التحليل: فصيلة <span id="advancedBloodResult">-</span></h4>
+                        <p id="resultExplanation"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Statistics Section -->
+    <section class="statistics">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>إحصائيات وحقائق عالمية</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" id="stat1">0</div>
+                    <div class="stat-label">فصيلة دم رئيسية وفرعية</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number" id="stat2">0</div>
+                    <div class="stat-label">متبرع دم ينقذ 3 أشخاص</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number" id="stat3">0</div>
+                    <div class="stat-label">نظام مستضدات معروف</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number" id="stat4">0%</div>
+                    <div class="stat-label">دقة التحاليل الحديثة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 data-translate="faq_title">الأسئلة الشائعة المتقدمة</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span data-translate="faq1_question">ما هي فصائل الدم الأكثر ندرة ولماذا؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq1_answer">فصيلة AB- هي الأندر عالمياً (0.6%) بسبب الحاجة لوراثة جينات A و B مع غياب عامل Rh. تليها B- (1.5%) ثم AB+ (3.4%). الندرة تحدث بسبب التركيبة الجينية المعقدة المطلوبة.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span data-translate="faq2_question">كيف يتم التعامل مع حالات الطوارئ لنقل الدم؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq2_answer">في الطوارئ، يستخدم O- كمانح عام. إذا لم يكن معروفاً نوع الدم. يتم إجراء تحليل سريع خلال 10 دقائق. في المستشفيات الكبيرة، يوجد دم مجهز مسبقاً لكل فصيلة مع أنظمة تتبع فورية.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span data-translate="faq3_question">ما هي أحدث التقنيات في تحاليل فصائل الدم؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq3_answer">أحدث التقنيات تشمل: التحاليل الجزيئية (PCR)، المختبرات على رقاقة (Lab-on-a-chip)، الذكاء الاصطناعي لتحليل النتائج، وأنظمة الأتمتة الكاملة التي تقلل الأخطاء البشرية إلى 0.001%.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="footer_about">مركز الدم</h3>
+                    <p data-translate="footer_about_desc">منصة علمية شاملة مخصصة لفهم تحاليل فصائل الدم ومشاكلها الطبية وحلولها العلمية.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="footer_links">أقسام الموقع</h3>
+                    <ul>
+                        <li><a href="#science" data-translate="nav_science">العلم وراء التحليل</a></li>
+                        <li><a href="#types" data-translate="nav_types">فصائل الدم</a></li>
+                        <li><a href="#stories" data-translate="nav_stories">قصص المرضى</a></li>
+                        <li><a href="#problems" data-translate="nav_problems">المشاكل والحلول</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="footer_contact">معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> lummul@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +9647815472824</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-translate="footer_location">الديوانية, العراق  </span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 مركز الدم. <span data-translate="footer_rights">جميع الحقوق محفوظة - منصة علمية غير ربحية</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript & AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Enhanced Translation System
+        const translations = {
+            ar: {
+                // Navigation
+                site_name: "مركز الدم",
+                site_slogan: "العلم الشامل لفصائل الدم وتحليلها",
+                nav_home: "الرئيسية",
+                nav_science: "العلم وراء التحليل",
+                nav_types: "فصائل الدم",
+                nav_stories: "قصص المرضى",
+                nav_problems: "المشاكل والحلول",
+                nav_faq: "الأسئلة الشائعة",
+                
+                // Hero
+                hero_title: "اكتشف عالم فصائل الدم",
+                hero_subtitle: "مركز متخصص لفهم تحاليل فصائل الدم، مشاكلها، وحلولها العلمية. تعمق في عالم الوراثة والطب الدقيق",
+                
+                // Science Section
+                science_title: "العلم وراء تحليل فصائل الدم",
+                science1_title: "الأساس الوراثي المتقدم",
+                science1_desc: "فصائل الدم تورث عبر أنظمة متعددة: ABO، Rh، Kell، Duffy. كل نظام يحدد مستضدات فريدة على سطح خلايا الدم الحمراء.",
+                science1_problem: "المشكلة: طفرات جينية نادرة قد تسبب نتائج غير متوقعة",
+                science1_solution: "الحل: استخدام تحاليل جينية متقدمة للكشف عن الطفرات",
+                
+                science2_title: "التقنيات المخبرية المتطورة",
+                science2_desc: "من التقنيات التقليدية إلى الأتمتة الكاملة، تشمل الطرق: الهلام، الأجسام المضادة الأحادية، والتحاليل الجزيئية.",
+                science2_problem: "المشكلة: تداخل العينات في المختبرات المزدحمة",
+                science2_solution: "الحل: أنظمة تتبع بالباركود ومراقبة الجودة الدورية",
+                
+                science3_title: "التطبيقات الطبية الشاملة",
+                science3_desc: "تشمل: جراحات القلب المفتوح، زراعة الأعضاء، علاج السرطان، ورعاية الحوامل عالية الخطورة.",
+                science3_problem: "المشكلة: نقص الدم النادر في حالات الطوارئ",
+                science3_solution: "الحل: بنوك الدم الإقليمية وشبكات التبرع السريع",
+                
+                // Stories Section
+                stories_title: "قصص واقعية من المرضى",
+                
+                // Problems Section
+                problems_title: "المشاكل المتقدمة والحلول المبتكرة",
+                problem1_title: "عدم توافق الحمل المتقدم",
+                problem1_desc: "يشمل عدم التوافق في أنظمة Kell، Duffy، Kidd بالإضافة إلى Rh. قد يحتاج لعلاج داخل الرحم.",
+                problem1_problem: "المشكلة: فشل علاج RhoGAM في الحالات المعقدة",
+                problem1_solution: "الحل: نقل الدم داخل الرحم والعلاج المناعي المتخصص",
+                
+                problem2_title: "تفاعلات نقل الدم الحادة",
+                problem2_desc: "تشمل التفاعلات الانحلالية، الحموية، التحسسية، والإنتان الجرثومي. تتطلب تدخلاً عاجلاً.",
+                problem2_problem: "المشكلة: صعوبة تشخيص التفاعلات غير الانحلالية",
+                problem2_solution: "الحل: أنظمة مراقبة متقدمة وبروتوكولات طوارئ مفصلة",
+                
+                problem3_title: "التحديات في بنوك الدم",
+                problem3_desc: "تخزين الدم النادر، ضمان الجودة، منع التلوث، وإدارة تاريخ الصلاحية تمثل تحديات مستمرة.",
+                problem3_problem: "المشكلة: نقص المتبرعين بالفصائل النادرة",
+                problem3_solution: "الحل: برامج توعية متخصصة وشبكات تبرع عالمية",
+                
+                // Lab Section
+                lab_title: "المعمل التفاعلي المتقدم",
+                lab_desc: "انقر على المجهر لبدء محاكاة تحليل الدم المتقدم",
+                lab_result: "نتيجة التحليل: فصيلة",
+                
+                // FAQ Section
+                faq_title: "الأسئلة الشائعة المتقدمة",
+                faq1_question: "ما هي فصائل الدم الأكثر ندرة ولماذا؟",
+                faq1_answer: "فصيلة AB- هي الأندر عالمياً (0.6%) بسبب الحاجة لوراثة جينات A و B مع غياب عامل Rh. تليها B- (1.5%) ثم AB+ (3.4%). الندرة تحدث بسبب التركيبة الجينية المعقدة المطلوبة.",
+                
+                faq2_question: "كيف يتم التعامل مع حالات الطوارئ لنقل الدم؟",
+                faq2_answer: "في الطوارئ، يستخدم O- كمانح عام. إذا لم يكن معروفاً نوع الدم. يتم إجراء تحليل سريع خلال 10 دقائق. في المستشفيات الكبيرة، يوجد دم مجهز مسبقاً لكل فصيلة مع أنظمة تتبع فورية.",
+                
+                faq3_question: "ما هي أحدث التقنيات في تحاليل فصائل الدم؟",
+                faq3_answer: "أحدث التقنيات تشمل: التحاليل الجزيئية (PCR)، المختبرات على رقاقة (Lab-on-a-chip)، الذكاء الاصطناعي لتحليل النتائج، وأنظمة الأتمتة الكاملة التي تقلل الأخطاء البشرية إلى 0.001%.",
+                
+                // Footer
+                footer_about: "مركز الدم",
+                footer_about_desc: "منصة علمية شاملة مخصصة لفهم تحاليل فصائل الدم ومشاكلها الطبية وحلولها العلمية.",
+                footer_links: "أقسام الموقع",
+                footer_contact: "معلومات الاتصال",
+                footer_location: "الرياض، المملكة العربية السعودية",
+                footer_rights: "جميع الحقوق محفوظة - منصة علمية غير ربحية"
+            },
+            en: {
+                // Navigation
+                site_name: "Blood Center",
+                site_slogan: "Comprehensive Science of Blood Types and Analysis",
+                nav_home: "Home",
+                nav_science: "The Science Behind",
+                nav_types: "Blood Types",
+                nav_stories: "Patient Stories",
+                nav_problems: "Problems & Solutions",
+                nav_faq: "FAQ",
+                
+                // Hero
+                hero_title: "Discover the World of Blood Types",
+                hero_subtitle: "Specialized center for understanding blood type analysis, its problems, and scientific solutions. Dive into the world of genetics and precision medicine",
+                
+                // Science Section
+                science_title: "The Science Behind Blood Type Analysis",
+                science1_title: "Advanced Genetic Basis",
+                science1_desc: "Blood types are inherited through multiple systems: ABO, Rh, Kell, Duffy. Each system determines unique antigens on red blood cell surfaces.",
+                science1_problem: "Problem: Rare genetic mutations may cause unexpected results",
+                science1_solution: "Solution: Using advanced genetic analysis to detect mutations",
+                
+                science2_title: "Advanced Laboratory Techniques",
+                science2_desc: "From traditional methods to full automation, includes: gel methods, monoclonal antibodies, and molecular analysis.",
+                science2_problem: "Problem: Sample mix-ups in busy laboratories",
+                science2_solution: "Solution: Barcode tracking systems and periodic quality control",
+                
+                science3_title: "Comprehensive Medical Applications",
+                science3_desc: "Includes: open-heart surgery, organ transplants, cancer treatment, and high-risk pregnancy care.",
+                science3_problem: "Problem: Shortage of rare blood in emergencies",
+                science3_solution: "Solution: Regional blood banks and rapid donation networks",
+                
+                // Stories Section
+                stories_title: "Real Patient Stories",
+                
+                // Problems Section
+                problems_title: "Advanced Problems and Innovative Solutions",
+                problem1_title: "Advanced Pregnancy Incompatibility",
+                problem1_desc: "Includes incompatibility in Kell, Duffy, Kidd systems in addition to Rh. May require intrauterine treatment.",
+                problem1_problem: "Problem: RhoGAM treatment failure in complex cases",
+                problem1_solution: "Solution: Intrauterine blood transfusion and specialized immunotherapy",
+                
+                problem2_title: "Acute Blood Transfusion Reactions",
+                problem2_desc: "Includes hemolytic, febrile, allergic reactions, and bacterial sepsis. Require urgent intervention.",
+                problem2_problem: "Problem: Difficulty diagnosing non-hemolytic reactions",
+                problem2_solution: "Solution: Advanced monitoring systems and detailed emergency protocols",
+                
+                problem3_title: "Challenges in Blood Banks",
+                problem3_desc: "Storing rare blood, ensuring quality, preventing contamination, and managing expiration dates represent ongoing challenges.",
+                problem3_problem: "Problem: Shortage of donors with rare blood types",
+                problem3_solution: "Solution: Specialized awareness programs and global donation networks",
+                
+                // Lab Section
+                lab_title: "Advanced Interactive Laboratory",
+                lab_desc: "Click on the microscope to start advanced blood analysis simulation",
+                lab_result: "Analysis Result: Blood Type",
+                
+                // FAQ Section
+                faq_title: "Advanced Frequently Asked Questions",
+                faq1_question: "What are the rarest blood types and why?",
+                faq1_answer: "AB- is the rarest globally (0.6%) due to the need to inherit both A and B genes with absence of Rh factor. Followed by B- (1.5%) then AB+ (3.4%). Rarity occurs due to the complex genetic combination required.",
+                
+                faq2_question: "How are blood transfusion emergencies handled?",
+                faq2_answer: "In emergencies, O- is used as a universal donor if blood type is unknown. Rapid analysis is performed within 10 minutes. In large hospitals, pre-prepared blood is available for each type with instant tracking systems.",
+                
+                faq3_question: "What are the latest technologies in blood type analysis?",
+                faq3_answer: "Latest technologies include: molecular analysis (PCR), lab-on-a-chip, artificial intelligence for result analysis, and full automation systems that reduce human error to 0.001%.",
+                
+                // Footer
+                footer_about: "Blood Center",
+                footer_about_desc: "Comprehensive scientific platform dedicated to understanding blood type analysis and its medical problems and scientific solutions.",
+                footer_links: "Site Sections",
+                footer_contact: "Contact Information",
+                footer_location: "Riyadh, Saudi Arabia",
+                footer_rights: "All rights reserved - Non-profit scientific platform"
+            }
+        };
+
+        let currentLanguage = 'ar';
+        let labReactions = {
+            'Anti-A': false,
+            'Anti-B': false,
+            'Anti-D': false
+        };
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'ar' ? 'en' : 'ar';
+            applyTranslation(currentLanguage);
+            updatePageDirection(currentLanguage);
+        }
+
+        function applyTranslation(language) {
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[language] && translations[language][key]) {
+                    element.textContent = translations[language][key];
+                }
+            });
+            
+            document.getElementById('currentLang').textContent = language === 'ar' ? 'العربية' : 'English';
+        }
+
+        function updatePageDirection(language) {
+            document.body.dir = language === 'ar' ? 'rtl' : 'ltr';
+            document.body.lang = language;
+        }
+
+        // Enhanced FAQ Toggle
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const allFaqItems = document.querySelectorAll('.faq-item');
+            
+            allFaqItems.forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                    item.querySelector('i').className = 'fas fa-chevron-down';
+                }
+            });
+            
+            faqItem.classList.toggle('active');
+            const icon = element.querySelector('i');
+            icon.className = faqItem.classList.contains('active') ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+        }
+
+        // Advanced Interactive Lab
+        function startAdvancedLabExperiment() {
+            const microscope = document.querySelector('.microscope');
+            microscope.style.animation = 'pulse 0.5s ease-in-out 3';
+            microscope.innerHTML = '<div class="loading"></div>';
+            
+            setTimeout(() => {
+                microscope.innerHTML = '<i class="fas fa-vial"></i>';
+                document.querySelector('.lab-controls').style.display = 'block';
+                
+                // Reset reactions
+                labReactions = { 'Anti-A': false, 'Anti-B': false, 'Anti-D': false };
+                document.getElementById('reactionResults').innerHTML = '<p>أضف الأجسام المضادة لبدء التحليل</p>';
+                document.getElementById('bloodTypeConclusion').style.display = 'none';
+            }, 2000);
+        }
+
+        function addAntibody(antibody) {
+            labReactions[antibody] = true;
+            const reactionDiv = document.getElementById('reactionResults');
+            
+            let reactionText = '';
+            if (antibody === 'Anti-A') {
+                reactionText = '<span style="color: var(--danger)">تفاعل إيجابي مع Anti-A - وجود مستضد A</span><br>';
+            } else if (antibody === 'Anti-B') {
+                reactionText = '<span style="color: var(--danger)">تفاعل إيجابي مع Anti-B - وجود مستضد B</span><br>';
+            } else if (antibody === 'Anti-D') {
+                reactionText = '<span style="color: var(--danger)">تفاعل إيجابي مع Anti-D - وجود عامل Rh</span><br>';
+            }
+            
+            reactionDiv.innerHTML += reactionText;
+            
+            // Determine blood type after all antibodies are added
+            if (labReactions['Anti-A'] && labReactions['Anti-B'] && labReactions['Anti-D']) {
+                determineBloodType();
+            }
+        }
+
+        function determineBloodType() {
+            const hasA = labReactions['Anti-A'];
+            const hasB = labReactions['Anti-B'];
+            const hasRh = labReactions['Anti-D'];
+            
+            let bloodType = '';
+            let explanation = '';
+            
+            if (hasA && !hasB && hasRh) {
+                bloodType = 'A+';
+                explanation = 'التفاعل مع Anti-A و Anti-D يدل على وجود مستضد A وعامل Rh';
+            } else if (hasA && !hasB && !hasRh) {
+                bloodType = 'A-';
+                explanation = 'التفاعل مع Anti-A فقط يدل على وجود مستضد A بدون عامل Rh';
+            } else if (!hasA && hasB && hasRh) {
+                bloodType = 'B+';
+                explanation = 'التفاعل مع Anti-B و Anti-D يدل على وجود مستضد B وعامل Rh';
+            } else if (!hasA && hasB && !hasRh) {
+                bloodType = 'B-';
+                explanation = 'التفاعل مع Anti-B فقط يدل على وجود مستضد B بدون عامل Rh';
+            } else if (hasA && hasB && hasRh) {
+                bloodType = 'AB+';
+                explanation = 'التفاعل مع جميع الأجسام المضادة يدل على وجود مستضد A و B وعامل Rh';
+            } else if (hasA && hasB && !hasRh) {
+                bloodType = 'AB-';
+                explanation = 'التفاعل مع Anti-A و Anti-B فقط يدل على وجود مستضد A و B بدون عامل Rh';
+            } else if (!hasA && !hasB && hasRh) {
+                bloodType = 'O+';
+                explanation = 'التفاعل مع Anti-D فقط يدل على عدم وجود مستضد A أو B مع وجود عامل Rh';
+            } else {
+                bloodType = 'O-';
+                explanation = 'عدم التفاعل مع أي جسم مضاد يدل على عدم وجود مستضد A أو B أو عامل Rh';
+            }
+            
+            document.getElementById('advancedBloodResult').textContent = bloodType;
+            document.getElementById('resultExplanation').textContent = explanation;
+            document.getElementById('bloodTypeConclusion').style.display = 'block';
+            
+            // Add celebration effect
+            const microscope = document.querySelector('.microscope');
+            microscope.style.background = 'conic-gradient(from 0deg, #10b981, #34d399, #10b981)';
+            microscope.classList.add('pulse');
+        }
+
+        // Interactive Blood Cell
+        function showGeneticInfo() {
+            alert('نظام فصائل الدم ABO:\n• النوع A: مستضد A فقط\n• النوع B: مستضد B فقط\n• النوع AB: كلا المستضدين\n• النوع O: لا مستضدات');
+        }
+
+        function showLabTechniques() {
+            alert('تقنيات تحليل الدم:\n1. الشريحة التقليدية\n2. أنبوب الاختبار\n3. تقنية الهلام\n4. التحاليل الجزيئية\n5. الأتمتة الكاملة');
+        }
+
+        function showTypeDetails(type) {
+            const details = {
+                'A+': 'فصيلة شائعة (34%) - يمكن التبرع لـ A+ و AB+',
+                'O-': 'المانح العام (7%) - يمكن التبرع لجميع الفصائل',
+                'AB+': 'المستلم العام (3%) - يمكن الاستلام من جميع الفصائل',
+                'B-': 'فصيلة نادرة (2%) - مهمة للمرضى ذوي الفصائل النادرة'
+            };
+            alert(`تفاصيل فصيلة ${type}:\n${details[type]}`);
+        }
+
+        // Animated Statistics
+        function animateStatistics() {
+            const stats = [
+                { id: 'stat1', target: 36, duration: 2000 },
+                { id: 'stat2', target: 1, duration: 1500 },
+                { id: 'stat3', target: 44, duration: 2500 },
+                { id: 'stat4', target: 99.9, duration: 3000 }
+            ];
+            
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                const increment = stat.target / (stat.duration / 50);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= stat.target) {
+                        element.textContent = stat.id === 'stat4' ? '99.9%' : stat.target;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = stat.id === 'stat4' 
+                            ? Math.floor(current) + '%' 
+                            : Math.floor(current);
+                    }
+                }, 50);
+            });
+        }
+
+        // Scroll animations
+        function handleScroll() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+            
+            // Animate statistics when in view
+            const statistics = document.querySelector('.statistics');
+            const statsPosition = statistics.getBoundingClientRect().top;
+            if (statsPosition < window.innerHeight - 100) {
+                animateStatistics();
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced particle effect on click
+        document.addEventListener('click', function(e) {
+            for (let i = 0; i < 5; i++) {
+                const particles = document.createElement('div');
+                particles.style.position = 'fixed';
+                particles.style.width = '8px';
+                particles.style.height = '8px';
+                particles.style.background = `radial-gradient(circle, ${getRandomColor()}, ${getRandomColor()})`;
+                particles.style.borderRadius = '50%';
+                particles.style.left = (e.clientX + Math.random() * 40 - 20) + 'px';
+                particles.style.top = (e.clientY + Math.random() * 40 - 20) + 'px';
+                particles.style.pointerEvents = 'none';
+                particles.style.zIndex = '1000';
+                particles.style.animation = `float ${1 + Math.random()}s ease-out forwards`;
+                document.body.appendChild(particles);
+                
+                setTimeout(() => {
+                    particles.remove();
+                }, 1000);
+            }
+        });
+
+        function getRandomColor() {
+            const colors = ['#1e40af', '#7c3aed', '#dc2626', '#10b981', '#f59e0b'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Initialize
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', () => {
+            AOS.refresh();
+            // Start initial animations
+            setTimeout(animateStatistics, 1000);
+        });
+
+        // Auto-rotate 3D blood cell
+        const bloodCell3D = document.querySelector('.blood-cell-3d');
+        setInterval(() => {
+            bloodCell3D.style.animation = 'rotate3d 8s linear infinite';
+        }, 8000);
+    </script>
+</body>
+</html>
